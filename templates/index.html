@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediksi Harga Rumah</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🏠 Prediksi Harga Rumah</h1>
+
+    <form action="/predict" method="post">
+        <input type="number" name="luas" placeholder="Luas Rumah" required>
+        <input type="number" name="kamar" placeholder="Jumlah Kamar" required>
+        <input type="number" name="umur" placeholder="Umur Bangunan" required>
+
+        <button type="submit">Prediksi</button>
+    </form>
+
+    {% if prediksi %}
+    <div class="hasil">
+        Harga Prediksi: Rp {{ prediksi }} Juta
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
